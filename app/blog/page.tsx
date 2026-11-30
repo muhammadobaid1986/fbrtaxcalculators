@@ -24,9 +24,9 @@ const posts = [
     title: "How to Become a Filer in Pakistan",
     link: "/how-to-become-a-filer"
   },
-  {
-    title: "Latest Budget 2025-26 Income Tax Slabs",
-    link: "/latest-budget-2025-26-tax-slabs"
+    {
+    title: "Latest Budget 2026-27 Income Tax Slabs",
+    link: "/latest-budget-2026-27-tax-slabs"
   },
   {
     title: "Property Tax in Pakistan – Complete Guide",
