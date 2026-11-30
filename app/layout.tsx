@@ -40,9 +40,12 @@ export const metadata = {
       "Free Pakistan Income Tax Calculator based on FBR tax slabs.",
     images: ["https://fbrtaxcalculators.com/og-image.jpg"],
   },
-  robots: {
+    robots: {
     index: true,
     follow: true,
+  },
+  other: {
+    "google-adsense-account": "ca-pub-1040104111900400",
   },
 };
 
@@ -55,13 +58,11 @@ export default function RootLayout({
     <html lang="en">
       <head>
         
-      <Script
+      <script
   async
-  strategy="afterInteractive"
   src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1040104111900400"
   crossOrigin="anonymous"
-/>
-
+></script>
 <Script
   src="https://www.googletagmanager.com/gtag/js?id=G-WKEEFK13QH"
   strategy="afterInteractive"
@@ -380,17 +381,6 @@ export default function RootLayout({
 
   </aside>
 </div>
-</div>
-
-<div className="my-8 text-center" style={{ minHeight: "250px" }}>
-  <ins
-    className="adsbygoogle"
-    style={{ display: "block" }}
-    data-ad-client="ca-pub-1040104111900400"
-    data-ad-slot="9876543210"
-    data-ad-format="auto"
-    data-full-width-responsive="true"
-  ></ins>
 </div>
 
         {/* FOOTER */}
