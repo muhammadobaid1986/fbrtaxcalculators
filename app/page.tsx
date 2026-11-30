@@ -422,18 +422,20 @@ export default function Home() {
         </div>
       </div>
 
-                  {/* TAX YEAR UPDATE BOX */}
+                        {/* TAX YEAR UPDATE BOX */}
       <div className="max-w-4xl mx-auto bg-yellow-50 border-l-4 border-yellow-500 p-6 rounded-xl mb-10">
         <h3 className="text-lg font-bold mb-2">
-          Tax Year 2026-27 Update
+          Tax Year 2026-27 Slabs Are Now in Effect
         </h3>
         <p className="text-gray-700">
-          The official Pakistan income tax slabs for 2026-27 will be updated
-          here immediately after the Federal Budget 2026 is announced by the
-          Government of Pakistan.
+          The salaried income tax slabs under the Finance Act 2026 apply from
+          1 July 2026. Select Tax Year 2026-27 in the calculator above to see them.
         </p>
         <p className="text-gray-600 mt-2">
-          Bookmark this page to stay updated with the latest FBR tax rates and slab changes.
+          Read the full details on our{" "}
+          <a href="/latest-budget-2026-27-tax-slabs" className="text-green-700 underline">
+            Budget 2026-27 page
+          </a>.
         </p>
       </div>
 
