@@ -690,7 +690,7 @@ export default function Home() {
       </p>
     </a>
 
-    <a href="/how-to-become-filer-pakistan" className="bg-white rounded-2xl shadow-md p-6 hover:shadow-xl transition">
+    <a href="/how-to-become-a-filer" className="bg-white rounded-2xl shadow-md p-6 hover:shadow-xl transition">
       <h3 className="font-semibold mb-2">How to Become a Filer</h3>
       <p className="text-sm text-gray-600">
         Step-by-step guide to register on FBR IRIS portal.
