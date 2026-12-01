@@ -41,7 +41,7 @@ export default function Page() {
               <td className="border p-3">40%</td>
             </tr>
             <tr>
-              <td className="border p-3">Other profit on debt (for example, some savings scheme profit)</td>
+              <td className="border p-3">Other profit on debt (other cases under Section 151)</td>
               <td className="border p-3">15%</td>
               <td className="border p-3">30%</td>
             </tr>
