@@ -1,232 +1,298 @@
 export const metadata = {
-  title:
-    "Income Tax on Rs 150,000 Salary in Pakistan 2026-27 | Monthly & Yearly Breakdown",
+  title: "Income Tax on Rs.150,000 Salary in Pakistan (2026-27)",
   description:
-    "Detailed guide to income tax on Rs 150,000 monthly salary in Pakistan for tax year 2026-27. See exact yearly tax, monthly deduction, slab explanation and take-home salary.",
+    "Income tax on Rs.150,000 monthly salary in Pakistan for 2026-27: yearly tax Rs.72,000, monthly tax Rs.6,000, take-home Rs.144,000, with slab-by-slab working and a comparison with earlier years.",
 };
 
 export default function Page() {
   return (
     <div className="max-w-4xl mx-auto bg-white p-8 rounded-2xl shadow mt-10">
 
-      {/* HERO TITLE */}
-      <h1 className="text-4xl font-bold mb-6 leading-tight">
-        Income Tax on Rs 150,000 Salary in Pakistan 2026-27
+      <h1 className="text-4xl font-bold mb-6">
+        Income Tax on Rs.150,000 Salary in Pakistan (2026-27)
       </h1>
 
-      <p className="mb-4 text-gray-700 text-lg">
-        If your monthly salary is <strong>Rs 150,000</strong>, your annual
-        income becomes <strong>Rs 1,800,000</strong>. Under the official FBR
-        tax slabs for tax year 2026-27, this income falls within the taxable
-        bracket and income tax is calculated progressively.
-      </p>
-
       <p className="mb-4 text-gray-700">
-        This guide explains your <strong>monthly tax deduction</strong>,
-        <strong> yearly tax liability</strong>, and estimated
-        <strong> take-home salary</strong> in simple terms.
+        If you earn Rs.150,000 per month, your annual salary is Rs.1,800,000.
+        Under the salaried income tax slabs for tax year 2026-27 (Finance Act
+        2026, effective from 1 July 2026), your income tax is Rs.72,000 per
+        year, which is Rs.6,000 per month. Your take-home salary after income
+        tax is Rs.144,000 per month.
       </p>
 
-      {/* SUMMARY CARD */}
-      <div className="bg-gray-50 p-6 rounded-xl mt-8">
-        <h2 className="text-2xl font-semibold mb-4">
-          Salary Summary (Rs 150,000 per Month)
-        </h2>
+      <h2 className="text-2xl font-semibold mt-8 mb-4">
+        Salary Summary (Tax Year 2026-27)
+      </h2>
 
-        <table className="w-full border border-gray-200">
+      <div className="overflow-x-auto mb-6">
+        <table className="w-full border border-gray-200 text-sm">
           <tbody>
             <tr className="border">
-              <td className="p-3 font-semibold">Monthly Salary</td>
-              <td className="p-3">Rs 150,000</td>
+              <td className="p-3 font-semibold">Monthly salary</td>
+              <td className="p-3">Rs.150,000</td>
             </tr>
             <tr className="border">
-              <td className="p-3 font-semibold">Yearly Salary</td>
-              <td className="p-3">Rs 1,800,000</td>
+              <td className="p-3 font-semibold">Annual salary</td>
+              <td className="p-3">Rs.1,800,000</td>
             </tr>
             <tr className="border">
-              <td className="p-3 font-semibold">Estimated Monthly Tax</td>
-              <td className="p-3 text-red-600 font-semibold">Rs 6,000 (Approx)</td>
+              <td className="p-3 font-semibold">Annual income tax</td>
+              <td className="p-3">Rs.72,000</td>
             </tr>
             <tr className="border">
-              <td className="p-3 font-semibold">Estimated Yearly Tax</td>
-              <td className="p-3 text-red-600 font-semibold">Rs 72,000 (Approx)</td>
+              <td className="p-3 font-semibold">Monthly income tax</td>
+              <td className="p-3">Rs.6,000</td>
+            </tr>
+            <tr className="border">
+              <td className="p-3 font-semibold">Monthly take-home salary</td>
+              <td className="p-3">Rs.144,000</td>
+            </tr>
+            <tr className="border">
+              <td className="p-3 font-semibold">Yearly take-home salary</td>
+              <td className="p-3">Rs.1,728,000</td>
+            </tr>
+            <tr className="border">
+              <td className="p-3 font-semibold">Effective tax rate</td>
+              <td className="p-3">4.0%</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      {/* TAX EXPLANATION */}
-      <h2 className="text-2xl font-semibold mt-10 mb-4">
-        How Income Tax is Calculated on Rs 150,000 Salary?
+      <h2 className="text-2xl font-semibold mt-8 mb-4">
+        How the Tax on Rs.1,800,000 Is Calculated
       </h2>
 
       <p className="mb-4 text-gray-700">
-        Pakistan follows a progressive tax system. This means different
-        portions of your annual income are taxed at different rates according
-        to the slab in which they fall.
+        Pakistan uses a marginal system. Each part of your annual income is
+        taxed at the rate of the slab it falls in, not at one rate on the whole
+        amount. For Rs.1,800,000 the working is:
       </p>
+
+      <div className="overflow-x-auto mb-4">
+        <table className="w-full border border-gray-200 text-sm">
+          <thead>
+            <tr className="bg-gray-100">
+              <th className="border p-3 text-left">Slab</th>
+              <th className="border p-3 text-left">Income in slab</th>
+              <th className="border p-3 text-left">Rate</th>
+              <th className="border p-3 text-left">Tax</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td className="border p-3">Up to Rs.600,000</td>
+              <td className="border p-3">Rs.600,000</td>
+              <td className="border p-3">0%</td>
+              <td className="border p-3">Rs.0</td>
+            </tr>
+            <tr>
+              <td className="border p-3">Rs.600,001 to Rs.1,200,000</td>
+              <td className="border p-3">Rs.600,000</td>
+              <td className="border p-3">1%</td>
+              <td className="border p-3">Rs.6,000</td>
+            </tr>
+            <tr>
+              <td className="border p-3">Rs.1,200,001 to Rs.1,800,000</td>
+              <td className="border p-3">Rs.600,000</td>
+              <td className="border p-3">11%</td>
+              <td className="border p-3">Rs.66,000</td>
+            </tr>
+            <tr className="bg-green-50 font-semibold">
+              <td className="border p-3">Total</td>
+              <td className="border p-3">Rs.1,800,000</td>
+              <td className="border p-3"></td>
+              <td className="border p-3">Rs.72,000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <p className="mb-4 text-gray-700">
-        For an annual income of Rs 1,800,000, tax is calculated only on the
-        portion exceeding the tax-free threshold and then divided into 12
-        months to determine your monthly deduction.
+        There is also a shortcut. For income between Rs.1,200,000 and
+        Rs.2,200,000 the tax is Rs.6,000 plus 11% of the amount above
+        Rs.1,200,000. So Rs.6,000 + 11% of Rs.600,000 (Rs.66,000) gives
+        Rs.72,000. Divide by 12 to get the monthly deduction of Rs.6,000.
       </p>
 
-      {/* WOW GREEN CTA */}
-      <div className="mt-10 p-8 bg-gradient-to-r from-green-600 to-green-700 text-white rounded-2xl text-center shadow-lg">
-        <h3 className="text-2xl font-bold mb-3">
-          Want Exact Calculation Based on Latest Slabs?
-        </h3>
-        <p className="mb-6">
-          Use our real-time calculator to see precise tax, take-home salary
-          and slab breakdown.
-        </p>
+      <h2 className="text-2xl font-semibold mt-8 mb-4">
+        2026-27 Compared With Earlier Years
+      </h2>
 
+      <p className="mb-4 text-gray-700">
+        The tax on a Rs.150,000 monthly salary is the same in 2025-26 and
+        2026-27, because the slabs that apply to this income did not change
+        between those two years. The big drop came in 2025-26, when the rate
+        for the Rs.600,001 to Rs.1,200,000 slab fell from 5% to 1% and the rate
+        for the Rs.1,200,001 to Rs.2,200,000 slab fell from 15% to 11%. Compared
+        with 2024-25 the saving is Rs.48,000 a year, or Rs.4,000 a month.
+      </p>
+
+      <div className="overflow-x-auto mb-6">
+        <table className="w-full border border-gray-200 text-sm">
+          <thead>
+            <tr className="bg-gray-100">
+              <th className="border p-3 text-left">Tax year</th>
+              <th className="border p-3 text-left">Yearly tax</th>
+              <th className="border p-3 text-left">Monthly tax</th>
+              <th className="border p-3 text-left">Monthly take-home</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td className="border p-3">2024-25</td>
+              <td className="border p-3">Rs.120,000</td>
+              <td className="border p-3">Rs.10,000</td>
+              <td className="border p-3">Rs.140,000</td>
+            </tr>
+            <tr>
+              <td className="border p-3">2025-26</td>
+              <td className="border p-3">Rs.72,000</td>
+              <td className="border p-3">Rs.6,000</td>
+              <td className="border p-3">Rs.144,000</td>
+            </tr>
+            <tr>
+              <td className="border p-3">2026-27</td>
+              <td className="border p-3">Rs.72,000</td>
+              <td className="border p-3">Rs.6,000</td>
+              <td className="border p-3">Rs.144,000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 className="text-2xl font-semibold mt-8 mb-4">
+        What Happens If You Get a Raise?
+      </h2>
+
+      <p className="mb-4 text-gray-700">
+        Every extra rupee of annual income between Rs.1,200,000 and Rs.2,200,000
+        is taxed at 11%. That covers monthly salaries from Rs.100,000 up to
+        about Rs.183,333. So a Rs.10,000 monthly raise at this level adds about
+        Rs.1,100 to your monthly tax and you keep about Rs.8,900 of it. Above
+        about Rs.183,333 a month the rate on the extra income becomes 20%.
+      </p>
+
+      <h2 className="text-2xl font-semibold mt-8 mb-4">
+        Does Filer Status Change Your Salary Tax?
+      </h2>
+
+      <p className="mb-4 text-gray-700">
+        The salaried slabs above apply in the same way whether or not your name
+        is on the Active Taxpayer List. Filer status matters for other taxes,
+        such as withholding tax on bank profit, vehicle registration and
+        property purchase, where non-filers pay higher rates. You can read how
+        to join the list in our{" "}
+        <a href="/how-to-become-a-filer" className="text-green-600 underline">
+          guide to becoming a filer
+        </a>.
+      </p>
+
+      <h2 className="text-2xl font-semibold mt-8 mb-4">
+        Ways to Lower Your Tax Legally
+      </h2>
+
+      <p className="mb-4 text-gray-700">
+        The law allows some tax credits, for example for donations to approved
+        charities and contributions to approved pension schemes. The limits and
+        conditions change with each Finance Act, so check the current rules on
+        the FBR website or ask a tax adviser before relying on them. Keep your
+        salary slips, the tax deduction certificate from your employer and your
+        bank records, because you need them when you file your return.
+      </p>
+
+      <div className="mt-8 p-6 bg-green-50 rounded-xl text-center">
+        <h3 className="text-2xl font-bold mb-3">
+          Check Your Own Salary
+        </h3>
+        <p className="mb-4 text-gray-700">
+          Enter any monthly salary in our calculator and choose the tax year to
+          see yearly tax, monthly tax and take-home pay.
+        </p>
         <a
-          href="/salary/150000"
-          className="inline-block bg-white text-green-700 px-6 py-3 rounded-xl font-semibold hover:scale-105 transition"
+          href="/"
+          className="inline-block bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700"
         >
-          Open 150,000 Salary Calculator
+          Open Income Tax Calculator
         </a>
       </div>
 
-      {/* COMPARISON SECTION */}
-      <h2 className="text-2xl font-semibold mt-12 mb-4">
-        Comparison with Other Salaries
-      </h2>
-
-      <ul className="list-disc pl-6 space-y-2 text-gray-700">
-        <li>
-          <a href="/income-tax-on-100000-salary-pakistan" className="text-green-600">
-            Income Tax on Rs 100,000 Salary
-          </a>
-        </li>
-        <li>
-          <a href="/income-tax-on-200000-salary-pakistan" className="text-green-600">
-            Income Tax on Rs 200,000 Salary
-          </a>
-        </li>
-        <li>
-          <a href="/income-tax-on-250000-salary-pakistan" className="text-green-600">
-            Income Tax on Rs 250,000 Salary
-          </a>
-        </li>
-      </ul>
-
-      {/* FAQ SECTION */}
-      <h2 className="text-2xl font-semibold mt-12 mb-6">
+      <h2 className="text-2xl font-semibold mt-10 mb-4">
         Frequently Asked Questions
       </h2>
 
-      <div className="space-y-6 text-gray-700">
-
+      <div className="space-y-4 text-sm text-gray-700">
         <div>
-          <h3 className="font-semibold text-lg">
-            Is Rs 150,000 salary taxable in Pakistan?
-          </h3>
+          <p className="font-semibold">
+            How much tax is deducted on a Rs.150,000 salary in Pakistan?
+          </p>
           <p>
-            Yes. A monthly salary of Rs 150,000 results in an annual income of
-            Rs 1,800,000, which is above the tax-free threshold.
+            In tax year 2026-27 the income tax is Rs.72,000 per year, which is
+            Rs.6,000 per month.
           </p>
         </div>
 
         <div>
-          <h3 className="font-semibold text-lg">
-            What is the take-home salary after tax?
-          </h3>
+          <p className="font-semibold">
+            What is the take-home salary on Rs.150,000?
+          </p>
           <p>
-            After estimated monthly tax deduction, your take-home salary would
-            be approximately Rs 144,000 per month.
+            Rs.144,000 per month after income tax. Other deductions such as
+            provident fund or EOBI are not included in this figure.
           </p>
         </div>
 
         <div>
-          <h3 className="font-semibold text-lg">
-            Can I reduce my income tax legally?
-          </h3>
+          <p className="font-semibold">
+            Is tax lower in 2026-27 than in 2025-26 on this salary?
+          </p>
           <p>
-            Maintaining active filer status and filing your return on time
-            helps avoid additional penalties and higher withholding rates.
+            No, it is the same: Rs.72,000 a year in both years. The drop came
+            in 2025-26, when the rates in the lower slabs were cut.
           </p>
         </div>
 
+        <div>
+          <p className="font-semibold">
+            Do non-filers pay a different salary tax?
+          </p>
+          <p>
+            No. The salaried slabs are the same. Non-filers pay higher
+            withholding tax on things like bank profit, vehicles and property.
+          </p>
+        </div>
+
+        <div>
+          <p className="font-semibold">
+            Does this include bonuses or other income?
+          </p>
+          <p>
+            No. The figures cover a fixed monthly salary only. Bonuses,
+            allowances and other income can move you into a higher slab.
+          </p>
+        </div>
       </div>
 
-                {/* DETAILED TAX BREAKDOWN SECTION */}
-      <h2 className="text-2xl font-semibold mt-12 mb-4">
-        Detailed Tax Breakdown for Rs 150,000 Salary
-      </h2>
-
-      <p className="mb-4 text-gray-700">
-        With an annual income of Rs 1,800,000, your tax is calculated based on
-        progressive slabs. The first portion of income up to the tax-free
-        threshold is exempt. The remaining portion is taxed according to the
-        applicable percentage defined in the Finance Act.
+      <p className="mt-8 text-xs text-gray-500">
+        Last updated December 2026. Figures are estimates based on the salaried
+        slabs reported for the Finance Act 2026. Always confirm the latest rates
+        with the Federal Board of Revenue (FBR) before making financial
+        decisions.
       </p>
 
-      <p className="mb-4 text-gray-700">
-        The total yearly tax is then divided by 12 to determine your monthly
-        deduction from salary. Employers deduct this tax at source under
-        withholding tax rules.
-      </p>
+      <div className="mt-8">
+        <h2 className="text-2xl font-bold mb-4">
+          Related Guides
+        </h2>
 
-      <h2 className="text-2xl font-semibold mt-12 mb-4">
-        Monthly Take-Home Salary Estimate
-      </h2>
-
-      <p className="mb-4 text-gray-700">
-        If your estimated monthly tax is Rs 6,000, your approximate
-        take-home salary becomes:
-      </p>
-
-      <div className="bg-green-50 p-6 rounded-xl text-center font-semibold text-lg">
-        Rs 150,000 − Rs 6,000 = Rs 144,000 (Approx Take-Home Salary)
+        <ul className="list-disc pl-6 space-y-2">
+          <li><a href="/latest-budget-2026-27-tax-slabs" className="text-green-600">Budget 2026-27 Tax Slabs</a></li>
+          <li><a href="/income-tax-on-100000-salary-pakistan" className="text-green-600">Income Tax on Rs.100,000 Salary</a></li>
+          <li><a href="/income-tax-on-200000-salary-pakistan" className="text-green-600">Income Tax on Rs.200,000 Salary</a></li>
+          <li><a href="/monthly-tax-calculator-pakistan" className="text-green-600">Monthly Tax Calculator</a></li>
+          <li><a href="/" className="text-green-600">Income Tax Calculator</a></li>
+        </ul>
       </div>
-
-      <h2 className="text-2xl font-semibold mt-12 mb-4">
-        Is Rs 150,000 a Good Salary in Pakistan?
-      </h2>
-
-      <p className="mb-4 text-gray-700">
-        A monthly salary of Rs 150,000 is considered above average in many
-        cities of Pakistan. After tax deduction, it provides a stable income
-        for middle to upper-middle-class households depending on living
-        expenses and city.
-      </p>
-
-      <p className="mb-4 text-gray-700">
-        Understanding your tax liability helps you plan savings, investments,
-        and financial goals more effectively.
-      </p>
-
-            <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            mainEntity: [
-              {
-                "@type": "Question",
-                name: "Is Rs 150,000 salary taxable in Pakistan?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Yes. A monthly salary of Rs 150,000 results in an annual income of Rs 1,800,000 which falls under taxable slabs."
-                }
-              },
-              {
-                "@type": "Question",
-                name: "What is take-home salary after tax on 150,000?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "After estimated tax deduction of Rs 6,000 per month, take-home salary is approximately Rs 144,000."
-                }
-              }
-            ]
-          })
-        }}
-      />
-
 
     </div>
   );
