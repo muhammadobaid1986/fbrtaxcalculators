@@ -160,7 +160,7 @@ export default function Page() {
       <div className="mt-10 border-t pt-6 text-gray-700">
         <p className="mb-3">
           For a deeper explanation of how the system works, read{" "}
-          <Link href="/how-income-tax-works-in-pakistan" className="text-green-700 font-semibold hover:underline">
+          <Link href="/blog/how-to-calculate-income-tax" className="text-green-700 font-semibold hover:underline">
             How Income Tax Works in Pakistan
           </Link>
           .
