@@ -216,8 +216,8 @@ export default function Page() {
             FBR tax rates 2026-27 at a glance
           </a>
           . To see how salary tax is calculated, read{" "}
-          <a href="/how-income-tax-works-in-pakistan" className="text-green-600 font-semibold">
-            how income tax works in Pakistan
+          <a href="/blog/how-to-calculate-income-tax" className="text-green-600 font-semibold">
+            how to calculate income tax
           </a>{" "}
           or use our{" "}
           <a href="/" className="text-green-600 font-semibold">
