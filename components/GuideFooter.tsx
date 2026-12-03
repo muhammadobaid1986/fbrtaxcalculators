@@ -49,8 +49,8 @@ export default function GuideFooter() {
       />
 
       <p className="mt-8 text-sm text-gray-500">
-        Last reviewed: July 2026. Always verify the latest tax rules through
-        official FBR notifications before making financial decisions.
+        Tax rules change. Always verify the latest rules through official FBR
+        notifications before making financial decisions.
       </p>
     </>
   );
