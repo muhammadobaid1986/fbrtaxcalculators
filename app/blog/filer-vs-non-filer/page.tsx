@@ -7,16 +7,16 @@ export const metadata = {
 const rates = [
   ["Profit on bank deposits", "20%", "40%", "/tax-on-bank-profit"],
   ["Prize bond winnings (Section 156)", "15%", "30%", "/tax-on-prize-bonds-pakistan"],
-  ["Property purchase, buyer (Section 236K)", "1.25%", "2.5%", "/blog/fbr-tax-rates-2026-explained"],
-  ["Property sale, seller (Section 236C)", "2.75%", "5.5%", "/blog/fbr-tax-rates-2026-explained"],
+  ["Property purchase, buyer (Section 236K)", "1.25%", "10.5% to 18.5% (by value)", "/property-advance-tax-calculator-pakistan"],
+  ["Property sale, seller (Section 236C)", "2.75%", "About 11.5%", "/property-advance-tax-calculator-pakistan"],
   ["Cash withdrawal above Rs 50,000 a day (Section 231AB)", "0%", "0.8%", "/tax-on-remittances-pakistan"],
   ["Freelancer export income (Section 154A)", "0.25% if PSEB-registered, otherwise 1%", "0.25% if PSEB-registered, otherwise 1%", "/tax-on-freelancers-pakistan"],
   ["Vehicle registration (Section 231B)", "Lower rate", "Higher rate", "/tax-on-car-registration"],
 ];
 
 const property = [
-  ["Buyer, Section 236K", "Rs 125,000", "Rs 250,000", "Rs 125,000"],
-  ["Seller, Section 236C", "Rs 275,000", "Rs 550,000", "Rs 275,000"],
+  ["Buyer, Section 236K", "Rs 125,000", "Rs 1,050,000", "Rs 925,000"],
+  ["Seller, Section 236C", "Rs 275,000", "about Rs 1,150,000", "about Rs 875,000"],
 ];
 
 const faqs = [
@@ -131,9 +131,9 @@ export default function Page() {
       </div>
 
       <p className="mb-4 text-gray-700 text-sm">
-        Calculated on the transaction value of Rs 10 million. In practice the tax
-        is charged on the higher of the purchase price and the official valuation,
-        so your figure may differ.
+        Calculated on the transaction value of Rs 10 million. The non-filer buyer rate is 10.5% up to Rs 50 million, 
+        then 14.5% and 18.5% in higher bands. Sources differ on the non-filer seller rate (about 11% to 11.5%, and 
+        some describe it as tiered), so that figure is approximate.
       </p>
 
       <h2 className="text-2xl font-semibold mt-8 mb-4">
