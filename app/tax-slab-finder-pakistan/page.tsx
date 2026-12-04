@@ -8,31 +8,34 @@ import {
 } from "../lib/tax";
 
 export default function TaxSlabFinder() {
+  const [year, setYear] = useState("2026-27");
   const [salary, setSalary] = useState("");
   const [result, setResult] = useState<any>(null);
   const [taxResult, setTaxResult] = useState<any>(null);
   const [effectiveRate, setEffectiveRate] = useState<number | null>(null);
 
+  const clearResults = () => {
+    setResult(null);
+    setTaxResult(null);
+    setEffectiveRate(null);
+  };
+
   const findSlab = () => {
     const monthlySalary = Number(salary);
 
     if (!monthlySalary) {
-      setResult(null);
-      setTaxResult(null);
-      setEffectiveRate(null);
+      clearResults();
       return;
     }
 
-    const slab = findTaxSlab(monthlySalary);
+    const slab = findTaxSlab(monthlySalary, year);
 
     if (slab) {
       setResult(slab);
-      setTaxResult(calculateSalaryTax(monthlySalary));
-      setEffectiveRate(getEffectiveTaxRate(monthlySalary));
+      setTaxResult(calculateSalaryTax(monthlySalary, year));
+      setEffectiveRate(getEffectiveTaxRate(monthlySalary, year));
     } else {
-      setResult(null);
-      setTaxResult(null);
-      setEffectiveRate(null);
+      clearResults();
     }
   };
 
@@ -45,6 +48,23 @@ export default function TaxSlabFinder() {
       <p className="text-gray-600 mb-8">
         Enter your monthly salary to instantly find your applicable FBR income tax slab.
       </p>
+
+      <label className="block text-sm font-semibold text-gray-700 mb-2">
+        Select Tax Year
+      </label>
+
+      <select
+        value={year}
+        onChange={(e) => {
+          setYear(e.target.value);
+          clearResults();
+        }}
+        className="w-full border p-4 rounded-xl mb-4 bg-white"
+      >
+        <option value="2026-27">Tax Year 2026-27</option>
+        <option value="2025-26">Tax Year 2025-26</option>
+        <option value="2024-25">Tax Year 2024-25</option>
+      </select>
 
       <input
         type="number"
@@ -64,7 +84,7 @@ export default function TaxSlabFinder() {
       {result && (
         <div className="mt-8 bg-green-50 rounded-2xl p-6">
           <h2 className="text-2xl font-bold mb-4">
-            Your Tax Slab
+            Your Tax Slab ({year})
           </h2>
 
           <p>
@@ -80,7 +100,7 @@ export default function TaxSlabFinder() {
           </p>
 
           <p>
-            <strong>Tax Rate:</strong> {result.rate * 100}%
+            <strong>Tax Rate:</strong> {Math.round(result.rate * 1000) / 10}%
           </p>
 
           <p>
