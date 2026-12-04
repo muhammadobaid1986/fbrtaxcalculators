@@ -23,9 +23,9 @@ setResult(tax);
 };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-900 via-emerald-900 to-green-950 pt-10 pb-6 px-4 rounded-3xl">
+    <div className="bg-gradient-to-br from-green-900 via-emerald-900 to-green-950 pt-10 pb-6 px-4 rounded-3xl">
 
-  <div className="min-h-screen bg-gradient-to-br from-green-900 via-emerald-900 to-green-950 pt-10 pb-6 px-4 rounded-3xl">
+  <div className="bg-gradient-to-br from-green-900 via-emerald-900 to-green-950 pt-10 pb-6 px-4 rounded-3xl">
 
   <div className="flex justify-center">
 
@@ -78,8 +78,8 @@ setResult(tax);
         <h2 className="text-2xl font-bold mb-4 text-white">Related Calculators & Guides</h2>
         <ul className="list-disc pl-6 space-y-2">
           <li><a href="/" className="text-green-200 hover:text-yellow-300 hover:underline transition">Income Tax Calculator Pakistan</a></li>
-          <li><a href="/how-to-become-a-filer" className="text-green-600 hover:underline">How to Become a Filer</a></li>
-          <li><a href="/benefits-of-being-filer-pakistan" className="text-green-600 hover:underline">Benefits of Being a Filer</a></li>
+          <li><a href="/how-to-become-a-filer" className="text-green-200 hover:text-yellow-300 hover:underline transition">How to Become a Filer</a></li>
+          <li><a href="/blog/filer-vs-non-filer" className="text-green-200 hover:text-yellow-300 hover:underline transition">Filer vs Non-Filer Comparison</a></li>
         </ul>
       </div>
 
@@ -122,7 +122,7 @@ setResult(tax);
         <span>Rs {result.monthlyTakeHome.toLocaleString()}</span>
       </div>
 
-      <div className="flex justify-between font-bold text-green-700">
+      <div className="flex justify-between font-bold text-green-300">
         <span>Yearly Take Home</span>
         <span>Rs {result.yearlyTakeHome.toLocaleString()}</span>
       </div>
