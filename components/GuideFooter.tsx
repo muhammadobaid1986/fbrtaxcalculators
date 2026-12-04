@@ -41,9 +41,9 @@ export default function GuideFooter() {
             title: "Tax Slab Finder Pakistan",
             href: "/tax-slab-finder-pakistan",
           },
-          {
-            title: "Benefits of Being a Filer",
-            href: "/benefits-of-being-filer-pakistan",
+                    {
+            title: "Filer vs Non-Filer Comparison",
+            href: "/blog/filer-vs-non-filer",
           },
         ]}
       />
