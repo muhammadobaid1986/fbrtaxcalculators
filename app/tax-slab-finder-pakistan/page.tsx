@@ -1,186 +1,192 @@
-"use client";
+import TaxSlabFinder from "./TaxSlabFinder";
 
-import { useState } from "react";
-import {
-  findTaxSlab,
-  calculateSalaryTax,
-  getEffectiveTaxRate,
-} from "../lib/tax";
+export const metadata = {
+  title: "Tax Slab Finder Pakistan 2026-27: Find Your Income Tax Slab by Salary",
+  description:
+    "Find your income tax slab in Pakistan for 2026-27 from your monthly salary, with the full slab table, the fixed tax in each slab, worked examples and FAQs.",
+};
 
-export default function TaxSlabFinder() {
-  const [year, setYear] = useState("2026-27");
-  const [salary, setSalary] = useState("");
-  const [result, setResult] = useState<any>(null);
-  const [taxResult, setTaxResult] = useState<any>(null);
-  const [effectiveRate, setEffectiveRate] = useState<number | null>(null);
+const slabs = [
+  ["Up to Rs 600,000", "0%", "Rs 0"],
+  ["Rs 600,001 to Rs 1,200,000", "1%", "Rs 0"],
+  ["Rs 1,200,001 to Rs 2,200,000", "11%", "Rs 6,000"],
+  ["Rs 2,200,001 to Rs 3,200,000", "20%", "Rs 116,000"],
+  ["Rs 3,200,001 to Rs 4,100,000", "25%", "Rs 316,000"],
+  ["Rs 4,100,001 to Rs 5,600,000", "29%", "Rs 541,000"],
+  ["Rs 5,600,001 to Rs 7,000,000", "32%", "Rs 976,000"],
+  ["Above Rs 7,000,000", "35%", "Rs 1,424,000"],
+];
 
-  const clearResults = () => {
-    setResult(null);
-    setTaxResult(null);
-    setEffectiveRate(null);
-  };
+const examples = [
+  ["Rs 100,000", "Rs 1,200,000", "1% slab (Rs 600,001 to Rs 1,200,000)", "Rs 6,000", "0.50%"],
+  ["Rs 250,000", "Rs 3,000,000", "20% slab (Rs 2,200,001 to Rs 3,200,000)", "Rs 276,000", "9.20%"],
+  ["Rs 400,000", "Rs 4,800,000", "29% slab (Rs 4,100,001 to Rs 5,600,000)", "Rs 744,000", "15.50%"],
+];
 
-  const findSlab = () => {
-    const monthlySalary = Number(salary);
+const faqs = [
+  [
+    "What is a tax slab?",
+    "A slab is a band of annual income with its own tax rate. Pakistan uses marginal slabs, so only the part of your income inside a band is taxed at that band’s rate.",
+  ],
+  [
+    "What does fixed tax mean?",
+    "The fixed tax is the tax already due on all the lower slabs. You add it to the slab’s percentage of the income above the slab’s starting point to get your yearly tax.",
+  ],
+  [
+    "Why is my effective tax rate lower than my slab rate?",
+    "Your slab rate applies only to the income inside that slab. The lower slabs, including the tax-free Rs 600,000, bring the average rate on your whole income below the slab rate.",
+  ],
+  [
+    "Which tax year should I choose?",
+    "Choose 2026-27 for the year that began on 1 July 2026. Choose 2025-26 to see what the same salary paid in the year before, which is also the year the return filed in 2026 covers.",
+  ],
+  [
+    "Does the finder include allowances and deductions?",
+    "No. It uses the monthly salary you enter and ignores allowances, rebates and other deductions, so your payslip may differ. Slabs are the same for filers and non-filers.",
+  ],
+];
 
-    if (!monthlySalary) {
-      clearResults();
-      return;
-    }
-
-    const slab = findTaxSlab(monthlySalary, year);
-
-    if (slab) {
-      setResult(slab);
-      setTaxResult(calculateSalaryTax(monthlySalary, year));
-      setEffectiveRate(getEffectiveTaxRate(monthlySalary, year));
-    } else {
-      clearResults();
-    }
-  };
-
+export default function Page() {
   return (
-    <div className="max-w-4xl mx-auto bg-white rounded-3xl shadow-xl p-8 mt-10">
-      <h1 className="text-4xl font-bold mb-4">
-        Tax Slab Finder Pakistan
-      </h1>
+    <>
+      <TaxSlabFinder />
 
-      <p className="text-gray-600 mb-8">
-        Enter your monthly salary to instantly find your applicable FBR income tax slab.
-      </p>
+      <div className="max-w-4xl mx-auto bg-white p-8 rounded-2xl shadow mt-10">
+        <h2 className="text-2xl font-semibold mb-4">
+          Income Tax Slabs 2026-27 for Salaried Individuals
+        </h2>
 
-      <label className="block text-sm font-semibold text-gray-700 mb-2">
-        Select Tax Year
-      </label>
+        <p className="mb-4 text-gray-700">
+          The first Rs 600,000 of annual taxable income is tax-free. Above that,
+          each slab has a rate and a fixed tax, which is the tax on all the lower
+          slabs added together.
+        </p>
 
-      <select
-        value={year}
-        onChange={(e) => {
-          setYear(e.target.value);
-          clearResults();
-        }}
-        className="w-full border p-4 rounded-xl mb-4 bg-white"
-      >
-        <option value="2026-27">Tax Year 2026-27</option>
-        <option value="2025-26">Tax Year 2025-26</option>
-        <option value="2024-25">Tax Year 2024-25</option>
-      </select>
-
-      <input
-        type="number"
-        placeholder="Enter Monthly Salary"
-        value={salary}
-        onChange={(e) => setSalary(e.target.value)}
-        className="w-full border p-4 rounded-xl mb-4"
-      />
-
-      <button
-        onClick={findSlab}
-        className="w-full bg-green-600 text-white p-4 rounded-xl font-bold"
-      >
-        Find My Tax Slab
-      </button>
-
-      {result && (
-        <div className="mt-8 bg-green-50 rounded-2xl p-6">
-          <h2 className="text-2xl font-bold mb-4">
-            Your Tax Slab ({year})
-          </h2>
-
-          <p>
-            <strong>Annual Income Starts From:</strong>{" "}
-            Rs {result.min.toLocaleString()}
-          </p>
-
-          <p>
-            <strong>Annual Income Ends At:</strong>{" "}
-            {result.max === Infinity
-              ? "Above"
-              : `Rs ${result.max.toLocaleString()}`}
-          </p>
-
-          <p>
-            <strong>Tax Rate:</strong> {Math.round(result.rate * 1000) / 10}%
-          </p>
-
-          <p>
-            <strong>Fixed Tax:</strong>{" "}
-            Rs {result.fixed.toLocaleString()}
-          </p>
-
-          {taxResult && (
-            <>
-              <hr className="my-6" />
-
-              <div className="space-y-3">
-                <div className="flex justify-between">
-                  <span>Annual Salary</span>
-                  <span>Rs {taxResult.annualIncome.toLocaleString()}</span>
-                </div>
-
-                <div className="flex justify-between">
-                  <span>Monthly Tax</span>
-                  <span>Rs {taxResult.monthlyTax.toLocaleString()}</span>
-                </div>
-
-                <div className="flex justify-between">
-                  <span>Yearly Tax</span>
-                  <span>Rs {taxResult.yearlyTax.toLocaleString()}</span>
-                </div>
-
-                <div className="flex justify-between font-semibold text-green-700">
-                  <span>Monthly Take Home</span>
-                  <span>Rs {taxResult.monthlyTakeHome.toLocaleString()}</span>
-                </div>
-
-                <div className="flex justify-between font-semibold text-green-700">
-                  <span>Yearly Take Home</span>
-                  <span>Rs {taxResult.yearlyTakeHome.toLocaleString()}</span>
-                </div>
-
-                {effectiveRate !== null && (
-                  <div className="flex justify-between font-bold text-blue-700">
-                    <span>Effective Tax Rate</span>
-                    <span>{effectiveRate.toFixed(2)}%</span>
-                  </div>
-                )}
-              </div>
-            </>
-          )}
+        <div className="overflow-x-auto mb-4">
+          <table className="w-full text-left border border-gray-200 text-sm">
+            <thead className="bg-gray-100">
+              <tr>
+                <th className="p-3 border-b">Annual taxable income</th>
+                <th className="p-3 border-b">Rate</th>
+                <th className="p-3 border-b">Fixed tax</th>
+              </tr>
+            </thead>
+            <tbody>
+              {slabs.map((row) => (
+                <tr key={row[0]} className="border-b">
+                  <td className="p-3">{row[0]}</td>
+                  <td className="p-3">{row[1]}</td>
+                  <td className="p-3">{row[2]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
-      )}
 
-      <div className="mt-10">
-        <h2 className="text-2xl font-bold mb-4">
+        <p className="mb-4 text-gray-700 text-sm">
+          Rates are as reported for the Finance Act 2026 and can change in any
+          budget, so compare them with the current FBR rate card.
+        </p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">
+          How the Slab Finder Works
+        </h2>
+
+        <ol className="list-decimal pl-6 space-y-2 mb-4 text-gray-700">
+          <li>Enter your monthly salary and the tax year.</li>
+          <li>The finder multiplies it by 12 to get your annual income.</li>
+          <li>It matches that income to a slab and shows the rate and fixed tax.</li>
+          <li>
+            Yearly tax is the fixed tax plus the slab rate on the income above the
+            slab’s starting point. The monthly tax is the yearly tax divided by 12.
+          </li>
+        </ol>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">
+          Examples for 2026-27
+        </h2>
+
+        <div className="overflow-x-auto mb-4">
+          <table className="w-full text-left border border-gray-200 text-sm">
+            <thead className="bg-gray-100">
+              <tr>
+                <th className="p-3 border-b">Monthly salary</th>
+                <th className="p-3 border-b">Annual salary</th>
+                <th className="p-3 border-b">Your slab</th>
+                <th className="p-3 border-b">Tax per year</th>
+                <th className="p-3 border-b">Effective rate</th>
+              </tr>
+            </thead>
+            <tbody>
+              {examples.map((row) => (
+                <tr key={row[0]} className="border-b">
+                  <td className="p-3">{row[0]}</td>
+                  <td className="p-3">{row[1]}</td>
+                  <td className="p-3">{row[2]}</td>
+                  <td className="p-3">{row[3]}</td>
+                  <td className="p-3">{row[4]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <p className="mb-4 text-gray-700">
+          For the working behind these figures, see{" "}
+          <a href="/blog/how-to-calculate-income-tax" className="text-green-600 font-semibold hover:underline">
+            how to calculate income tax
+          </a>{" "}
+          and the full{" "}
+          <a href="/blog/income-tax-slabs-2026-27-pakistan" className="text-green-600 font-semibold hover:underline">
+            2026-27 slabs guide
+          </a>
+          .
+        </p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">
           Related Tools
         </h2>
 
-        <ul className="list-disc pl-6 space-y-2">
+        <ul className="list-disc pl-6 space-y-2 mb-4 text-gray-700">
           <li>
-            <a href="/" className="text-green-600">
-              Income Tax Calculator
+            <a href="/tax-slab-comparison-pakistan" className="text-green-600 font-semibold hover:underline">
+              Tax Slab Comparison
+            </a>{" "}
+            to compare years side by side
+          </li>
+          <li>
+            <a href="/blog/tax-free-salary-pakistan" className="text-green-600 font-semibold hover:underline">
+              Tax-free salary limit
             </a>
           </li>
-
           <li>
-            <a
-              href="/monthly-tax-calculator-pakistan"
-              className="text-green-600"
-            >
-              Monthly Tax Calculator
-            </a>
-          </li>
-
-          <li>
-            <a
-              href="/salary-after-tax-calculator"
-              className="text-green-600"
-            >
-              Salary After Tax Calculator
-            </a>
+            <a href="/blog/filer-vs-non-filer" className="text-green-600 font-semibold hover:underline">
+              Filer vs non-filer
+            </a>{" "}
+            for taxes where filer status matters
           </li>
         </ul>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4">
+          Frequently Asked Questions
+        </h2>
+
+        <div className="space-y-4 text-gray-700">
+          {faqs.map((faq) => (
+            <div key={faq[0]}>
+              <h3 className="text-lg font-semibold mb-1">{faq[0]}</h3>
+              <p>{faq[1]}</p>
+            </div>
+          ))}
+        </div>
+
+        <p className="text-gray-500 text-sm mt-8">
+          Last updated December 2026. Rates are as reported for the Finance Act
+          2026 and may change. This tool and page are general information, not tax
+          advice. Always confirm the latest rules with the Federal Board of Revenue
+          (FBR) before making financial decisions.
+        </p>
       </div>
-    </div>
+    </>
   );
 }
