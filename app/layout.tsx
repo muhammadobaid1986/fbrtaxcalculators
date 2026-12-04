@@ -181,7 +181,7 @@ export default function RootLayout({
   </div>
 
   <div className="bg-green-100 border border-green-400 p-3 rounded-xl text-sm text-gray-900 font-medium shadow-sm">
-    ✅ <Link href="/how-to-check-filer-status-pakistan" className="hover:underline">Become Filer</Link>
+     ✅ <Link href="/how-to-become-a-filer" className="hover:underline">Become Filer</Link>
   </div>
 
   <div className="bg-blue-100 border border-blue-400 p-3 rounded-xl text-sm text-gray-900 font-medium shadow-sm">
