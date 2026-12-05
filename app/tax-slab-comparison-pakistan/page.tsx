@@ -1,100 +1,179 @@
-"use client";
+import TaxComparison from "./TaxComparison";
 
-import { useState } from "react";
-import { taxData } from "../lib/tax";
+export const metadata = {
+  title: "Pakistan Income Tax Slab Comparison 2021-22 to 2026-27 | Salaried Rates by Year",
+  description:
+    "Compare Pakistan's salaried income tax slabs year by year from 2021-22 to 2026-27: rates, fixed tax, how the top slab moved, and what the same salary paid in each year.",
+};
 
-export default function TaxComparison() {
-  const years = Object.keys(taxData);
+const overview = [
+  ["2026-27", "Rs 600,000", "1%", "8", "Rs 7,000,000"],
+  ["2025-26", "Rs 600,000", "1%", "6", "Rs 4,100,000"],
+  ["2024-25", "Rs 600,000", "5%", "6", "Rs 4,100,000"],
+  ["2023-24", "Rs 600,000", "2.5%", "6", "Rs 6,000,000"],
+  ["2022-23", "Rs 600,000", "2.5%", "7", "Rs 12,000,000"],
+  ["2021-22", "Rs 600,000", "5%", "12", "Rs 75,000,000"],
+];
 
+const sameSalary = [
+  ["2026-27", "Rs 276,000", "Rs 23,000"],
+  ["2025-26", "Rs 300,000", "Rs 25,000"],
+  ["2024-25", "Rs 380,000", "about Rs 31,667"],
+  ["2023-24", "Rs 300,000", "Rs 25,000"],
+  ["2022-23", "Rs 285,000", "Rs 23,750"],
+  ["2021-22", "Rs 282,500", "about Rs 23,542"],
+];
+
+const faqs = [
+  [
+    "Which year’s slabs should I use?",
+    "Use 2026-27 for salary earned from 1 July 2026. A return filed in 2026 is for Tax Year 2026, which covers income from July 2025 to June 2026, so it uses the 2025-26 slabs. Older years are shown for reference.",
+  ],
+  [
+    "Did the tax-free limit change over these years?",
+    "No. It stayed at Rs 600,000 a year in every year shown. What changed was the rate on the slabs above it and where the top rate starts.",
+  ],
+  [
+    "What is fixed tax in the tables?",
+    "It is the tax already due on all the lower slabs. To get your yearly tax, add the slab’s rate on the income above its starting point to the fixed tax.",
+  ],
+  [
+    "Do these slabs apply to freelancers and business owners?",
+    "No. These are salaried slabs. Business individuals and other non-salaried taxpayers have their own slabs, and many freelancers pay export or withholding rates instead.",
+  ],
+  [
+    "How reliable are the older years?",
+    "The slabs for 2023-24 to 2026-27 are confirmed by several reports. The earlier years are shown for reference, and the very high slabs of 2021-22 especially should be checked against the FBR rate card if you need them for a legal purpose.",
+  ],
+];
+
+export default function Page() {
   return (
-    <div className="max-w-6xl mx-auto p-8 bg-gradient-to-b from-white to-gray-50 rounded-3xl shadow-xl border border-gray-100">
+    <>
+      <TaxComparison />
 
-      <div className="bg-yellow-50 border-l-4 border-yellow-500 p-6 rounded-xl mb-10">
-        <strong>Tip:</strong> Use the table below to compare tax slabs between years.
-      </div>
+      <div className="max-w-6xl mx-auto mt-10 bg-white p-8 rounded-2xl shadow text-gray-700">
+        <h2 className="text-2xl font-semibold mb-4 text-gray-900">
+          How the Slabs Changed, Year by Year
+        </h2>
 
-      <h1 className="text-4xl font-bold mb-8 text-center">
-        Pakistan Income Tax Slab Comparison (2021-2027)
-      </h1>
-
-      <p className="text-gray-600 mb-6">
-  Compare Pakistan income tax slabs from 2021 to 2027 and see how FBR rates changed over time.
-</p>
-
-      {years.map((year) => (
-        <div key={year} className="mb-10 border rounded-2xl overflow-hidden hover:shadow-lg transition duration-300">
-          <div className="bg-gray-100 p-4 font-bold">
-            Tax Year {year}
-          </div>
-
-          <table className="w-full text-left border-collapse">
-            <thead>
-              <tr className="bg-gray-50 border-b">
-                <th className="p-4 border-r">Income Range</th>
-                <th className="p-4">Rate</th>
+        <div className="overflow-x-auto mb-4">
+          <table className="w-full text-left border border-gray-200 text-sm">
+            <thead className="bg-gray-100">
+              <tr>
+                <th className="p-3 border-b">Tax year</th>
+                <th className="p-3 border-b">Tax-free limit</th>
+                <th className="p-3 border-b">First taxed slab</th>
+                <th className="p-3 border-b">Number of slabs</th>
+                <th className="p-3 border-b">35% starts above</th>
               </tr>
             </thead>
             <tbody>
-              {taxData[year].map((slab, index) => (
-                <tr
-  key={index}
-  className="border-b hover:bg-green-50 transition duration-300"
->
-                  <td className="p-4 border-r">
-                    Rs {slab.min.toLocaleString()} -{" "}
-                    {slab.max === Infinity
-                      ? "Above"
-                      : `Rs ${slab.max.toLocaleString()}`}
-                  </td>
-                  <td className="p-4 font-bold">
-                    {(slab.rate * 100).toFixed(2).replace(".00", "")}%
-                  </td>
+              {overview.map((row) => (
+                <tr key={row[0]} className="border-b">
+                  <td className="p-3">{row[0]}</td>
+                  <td className="p-3">{row[1]}</td>
+                  <td className="p-3">{row[2]}</td>
+                  <td className="p-3">{row[3]}</td>
+                  <td className="p-3">{row[4]}</td>
                 </tr>
               ))}
             </tbody>
           </table>
-
-          <div className="my-8 text-center" style={{ minHeight: "250px" }}>
-  <ins
-    className="adsbygoogle"
-    style={{ display: "block" }}
-    data-ad-client="ca-pub-1040104111900400"
-    data-ad-slot="3333333333"
-    data-ad-format="auto"
-    data-full-width-responsive="true"
-  ></ins>
-</div>
-        </div>
-      ))}
-
-      <div className="mt-16 bg-white p-6 rounded-2xl shadow">
-  <h2 className="text-2xl font-bold mb-6 text-center">
-    Visual Tax Rate Comparison (2026-27)
-  </h2>
-
-  <div className="space-y-4">
-    {taxData["2026-27"].map((slab, index) => (
-      <div key={index}>
-        <div className="flex justify-between text-sm font-semibold mb-1">
-          <span>
-            {slab.max === Infinity
-              ? `Above Rs ${slab.min.toLocaleString()}`
-              : `Rs ${slab.min.toLocaleString()} - Rs ${slab.max.toLocaleString()}`}
-          </span>
-          <span>{(slab.rate * 100).toFixed(2).replace(".00", "")}%</span>
         </div>
 
-        <div className="w-full bg-gray-200 rounded-full h-3">
-          <div
-            className="bg-green-600 h-3 rounded-full"
-            style={{ width: `${slab.rate * 100}%` }}
-          ></div>
+        <p className="mb-4">
+          The tax-free limit has been Rs 600,000 throughout. The first taxed slab
+          fell to 1% in 2025-26, and the 2026-27 slabs reduced the rates between Rs
+          2.2 million and Rs 7 million and moved the 35% slab up to Rs 7 million.
+        </p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4 text-gray-900">
+          Same Salary, Different Years
+        </h2>
+
+        <p className="mb-4">
+          Here is the tax on a monthly salary of Rs 250,000, which is Rs 3,000,000
+          a year, under each year’s slabs.
+        </p>
+
+        <div className="overflow-x-auto mb-4">
+          <table className="w-full text-left border border-gray-200 text-sm">
+            <thead className="bg-gray-100">
+              <tr>
+                <th className="p-3 border-b">Tax year</th>
+                <th className="p-3 border-b">Tax per year</th>
+                <th className="p-3 border-b">Tax per month</th>
+              </tr>
+            </thead>
+            <tbody>
+              {sameSalary.map((row) => (
+                <tr key={row[0]} className="border-b">
+                  <td className="p-3">{row[0]}</td>
+                  <td className="p-3">{row[1]}</td>
+                  <td className="p-3">{row[2]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
+
+        <p className="mb-4 text-sm">
+          Figures use taxable salary only and ignore allowances, rebates and
+          employer adjustments. Rates are as reported for each year’s Finance Act
+          and can change in any budget, so compare them with the FBR rate card.
+        </p>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4 text-gray-900">
+          Use the Slabs
+        </h2>
+
+        <ul className="list-disc pl-6 space-y-2 mb-4">
+          <li>
+            <a href="/tax-slab-finder-pakistan" className="text-green-700 font-semibold hover:underline">
+              Tax Slab Finder
+            </a>{" "}
+            to find your slab from your salary
+          </li>
+          <li>
+            <a href="/" className="text-green-700 font-semibold hover:underline">
+              Income Tax Calculator
+            </a>{" "}
+            for yearly and monthly tax in any year
+          </li>
+          <li>
+            <a href="/blog/income-tax-slabs-2026-27-pakistan" className="text-green-700 font-semibold hover:underline">
+              2026-27 slabs guide
+            </a>{" "}
+            with worked examples
+          </li>
+          <li>
+            <a href="/blog/how-to-file-tax-return-online" className="text-green-700 font-semibold hover:underline">
+              How to file your return on IRIS
+            </a>
+          </li>
+        </ul>
+
+        <h2 className="text-2xl font-semibold mt-8 mb-4 text-gray-900">
+          Frequently Asked Questions
+        </h2>
+
+        <div className="space-y-4">
+          {faqs.map((faq) => (
+            <div key={faq[0]}>
+              <h3 className="text-lg font-semibold mb-1 text-gray-900">{faq[0]}</h3>
+              <p>{faq[1]}</p>
+            </div>
+          ))}
+        </div>
+
+        <p className="text-gray-500 text-sm mt-8">
+          Last updated December 2026. Rates are as reported for each year’s Finance
+          Act and may change. This page is general information, not tax advice.
+          Always confirm the latest rules with the Federal Board of Revenue (FBR)
+          before making financial decisions.
+        </p>
       </div>
-    ))}
-  </div>
-</div>
-
-    </div>
+    </>
   );
 }
