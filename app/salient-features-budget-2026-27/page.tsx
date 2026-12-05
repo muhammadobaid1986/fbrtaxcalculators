@@ -19,6 +19,13 @@ export default function Page() {
         and administrative reforms introduced for FY 2026-27.
       </p>
 
+            <p className="mb-6 text-sm text-gray-600">
+        This is a summary of the main measures announced in the budget. The
+        Finance Act 2026, which became law after presidential assent on 25 June
+        2026, is the final text, and some measures were amended while the bill
+        passed, so check the official text before you rely on a detail.
+      </p>
+
       {/* CUSTOMS ACT SECTION */}
 
       <h2 className="text-2xl font-semibold mt-8 mb-4">
@@ -102,7 +109,7 @@ export default function Page() {
       <ul className="list-disc pl-6 space-y-2 mb-4">
         <li>Reduction in tax rates for salaried individuals.</li>
         <li>Abolition of deemed income tax (Section 7E).</li>
-        <li>Super Tax abolished up to Rs. 500 million income.</li>
+        <li>Super Tax abolished for persons with income up to Rs. 500 million (banks, oil and gas exploration companies and fertiliser sellers are excluded).</li>
         <li>Reduction in advance tax on property transactions.</li>
         <li>Reduction in foreign remittance card tax to 0.5%.</li>
       </ul>
