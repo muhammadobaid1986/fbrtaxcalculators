@@ -101,10 +101,10 @@ const sections = [
         link: "/tax-on-car-registration",
         text: "Advance tax on vehicle registration and transfer.",
       },
-      {
-        title: "Property Tax in Pakistan",
-        link: "/property-tax-in-pakistan",
-        text: "Advance tax on buying and selling property.",
+            {
+        title: "Property Advance Tax Rates and Calculator",
+        link: "/property-advance-tax-calculator-pakistan",
+        text: "Section 236K and 236C rates for filers and non-filers, with a calculator and example.",
       },
     ],
   },
