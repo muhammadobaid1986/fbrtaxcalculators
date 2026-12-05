@@ -248,22 +248,22 @@ export default function Home() {
 <div className="max-w-6xl mx-auto bg-green-900/60 backdrop-blur-xl border border-green-400/30 rounded-3xl p-10 mb-0 text-center">
 
   <h1 className="text-3xl md:text-4xl font-bold mb-6">
-  Official FBR Tax Calculator Pakistan 2026‑2027 | Income, Property & Freelancer Tax
+  FBR Tax Calculator Pakistan 2026‑2027 | Income, Property & Freelancer Tax
 </h1>
 
   <p className="mt-6 text-black-600 text-lg">
     Use our FBR tax calculator in Pakistan to calculate income tax,
-    salary tax and yearly tax instantly according to official FBR slabs.
+    salary tax and yearly tax instantly based on the Finance Act slabs for each tax year.
   </p>
 
   <div className="mt-8 flex flex-wrap justify-center gap-4">
 
   {/* Try Salary Button */}
-  <Link href="/salary/180000">
+  <Link href="/salary-after-tax-calculator" className="relative inline-flex items-center justify-center gap-2 min-w-[220px] px-8 py-3 rounded-full bg-green-600 text-white font-bold text-base shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-200 overflow-hidden">
   
     <span className="absolute inset-0 bg-white/20 opacity-0 hover:opacity-20 transition duration-300"></span>
     <span className="relative flex items-center gap-2">
-      🔥 Try Salary Tax Example
+      💵 Salary After Tax Calculator
     </span>
   </Link>
   
@@ -413,7 +413,7 @@ export default function Home() {
                       : `Rs ${slab.min.toLocaleString()} - Rs ${slab.max.toLocaleString()}`}
                   </td>
                   <td className="border p-2">
-                    {(slab.rate * 100).toFixed(0)}%
+                    {Math.round(slab.rate * 1000) / 10}%
                   </td>
                 </tr>
               ))}
@@ -542,7 +542,7 @@ export default function Home() {
           <div className="bg-white rounded-2xl shadow-lg p-6 text-center hover:shadow-2xl transition">
             <div className="text-5xl mb-4">✅</div>
             <h3 className="font-bold text-xl mb-2">
-              Official FBR Slabs
+              Finance Act Slabs
             </h3>
             <p className="text-gray-600 text-sm">
               Calculations are based on publicly available FBR tax slabs.
@@ -683,7 +683,7 @@ export default function Home() {
 
   <div className="grid md:grid-cols-3 gap-6">
 
-    <a href="/how-income-tax-works-in-pakistan" className="bg-white rounded-2xl shadow-md p-6 hover:shadow-xl transition">
+    <a href="/blog/pakistan-income-tax-guide" className="bg-white rounded-2xl shadow-md p-6 hover:shadow-xl transition">
       <h3 className="font-semibold mb-2">Income Tax Guide 2026-27</h3>
       <p className="text-sm text-gray-600">
         Learn how income tax slabs work in Pakistan.
