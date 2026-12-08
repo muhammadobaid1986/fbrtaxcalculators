@@ -1,7 +1,7 @@
 export const metadata = {
   title: "FBR Tax Rates 2026-27 at a Glance: Salary, Bank Profit, Prize Bonds and More",
   description:
-    "A one-page summary of FBR tax rates for 2026-27 in Pakistan: salaried slabs, bank profit, prize bonds, freelancers and cash withdrawal tax, with filer and non-filer differences.",
+    "A one-page summary of FBR tax rates for 2026-27 in Pakistan: salaried slabs, bank profit, prize bonds, freelancers, cash withdrawal and vehicle registration tax, with filer and non-filer differences.",
 };
 
 const salary = [
@@ -20,7 +20,12 @@ const other = [
   ["Prize bond winnings (Section 156)", "15%", "30%", "/tax-on-prize-bonds-pakistan"],
   ["Freelancer export income (Section 154A)", "0.25% if PSEB-registered, otherwise 1%", "0.25% if PSEB-registered, otherwise 1%", "/tax-on-freelancers-pakistan"],
   ["Cash withdrawal above Rs 50,000 a day (Section 231AB)", "0%", "0.8%", "/tax-on-remittances-pakistan"],
-  ["Vehicle registration (Section 231B)", "Lower rate", "Higher rate", "/tax-on-car-registration"],
+  [
+    "Vehicle registration or purchase (Section 231B), by engine size",
+    "0.5% (up to 850cc) to 12% (above 3,000cc) of vehicle value",
+    "1.5% to 36% of vehicle value (three times the filer rate)",
+    "/tax-on-car-registration",
+  ],
 ];
 
 const faqs = [
@@ -32,6 +37,10 @@ const faqs = [
     "Are FBR tax rates the same for filers and non-filers?",
     "No. Salary slabs are the same, but many withholding taxes, such as profit on bank deposits and prize bonds, are charged at a higher rate on non-filers. Our filer vs non-filer guide compares them.",
   ],
+  [
+    "How much tax is charged when I register a vehicle?",
+    "Under Section 231B the tax is a percentage of the vehicle value and depends on engine size. For a filer it runs from 0.5% for vehicles up to 850cc to 12% for vehicles above 3,000cc. A non-filer pays three times the filer rate. A separate fixed tax applies when a vehicle is transferred. See our car registration guide for the full table.",
+  },
   [
     "Where do I find the official rates?",
     "The Federal Board of Revenue publishes the income tax rate card and the Finance Act on its website. Always compare any summary, including this one, with the official source.",
@@ -127,10 +136,11 @@ export default function Page() {
       </div>
 
       <p className="mb-4 text-gray-700 text-sm">
-        Vehicle registration tax depends on engine size as well as filer status, so
-        it is shown here without a single figure. See the guide for the full table.
-        Rates are as reported for the Finance Act 2026 and can change in any
-        budget, so compare them with the current FBR rate card before you act.
+        Vehicle registration tax is a percentage of the vehicle value and rises
+        with engine size, so the table shows the lowest and highest rates. A
+        separate fixed amount applies when a vehicle is transferred. Rates are as
+        reported for the Finance Act 2026 and can change in any budget, so compare
+        them with the current FBR rate card before you act.
       </p>
 
       <h2 className="text-2xl font-semibold mt-8 mb-4">
@@ -169,7 +179,12 @@ export default function Page() {
         <a href="/salary-after-tax-calculator" className="text-green-600 font-semibold">
           Salary After Tax Calculator
         </a>{" "}
-        to see your take-home pay.
+        to see your take-home pay. For bank profit, dividends, property and other
+        payments, try the{" "}
+        <a href="/withholding-tax-calculator" className="text-green-600 font-semibold">
+          Withholding Tax Calculator
+        </a>
+        .
       </p>
 
       <h2 className="text-2xl font-semibold mt-8 mb-4">
