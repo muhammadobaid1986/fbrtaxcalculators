@@ -40,7 +40,7 @@ const faqs = [
   [
     "How much tax is charged when I register a vehicle?",
     "Under Section 231B the tax is a percentage of the vehicle value and depends on engine size. For a filer it runs from 0.5% for vehicles up to 850cc to 12% for vehicles above 3,000cc. A non-filer pays three times the filer rate. A separate fixed tax applies when a vehicle is transferred. See our car registration guide for the full table.",
-  },
+  ],
   [
     "Where do I find the official rates?",
     "The Federal Board of Revenue publishes the income tax rate card and the Finance Act on its website. Always compare any summary, including this one, with the official source.",
