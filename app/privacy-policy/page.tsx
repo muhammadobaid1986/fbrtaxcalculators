@@ -27,10 +27,25 @@ export default function PrivacyPolicy() {
         us. The numbers you type into our calculators (salary, amounts, assets and
         so on) are used only to show you a result on your own screen.
       </p>
-      <p className="mb-4">
+            <p className="mb-4">
         Like most websites, we and our service providers may collect non-personal
         data such as browser type, device type, approximate location, referring
         page and pages visited. We use this for analytics and to improve the site.
+      </p>
+      <p className="mb-4">
+        We use Google Analytics, a web analytics service provided by Google, to
+        understand how visitors use this website. Google Analytics uses cookies
+        to collect information such as the pages you visit and how long you stay.
+        You can stop your data being used by Google Analytics by installing the{" "}
+        <a
+          className="text-green-700 underline"
+          href="https://tools.google.com/dlpage/gaoptout"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Google Analytics opt-out browser add-on
+        </a>
+        .
       </p>
 
       <h2 className="text-xl font-semibold mt-6 mb-2">Cookies</h2>
