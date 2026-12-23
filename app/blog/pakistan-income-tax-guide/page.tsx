@@ -4,6 +4,9 @@ export const metadata = {
   title: "Pakistan Income Tax Guide 2026-27: Slabs, Filing and Filer Benefits",
   description:
     "A plain guide to income tax in Pakistan for 2026-27: who pays, the Rs 600,000 tax-free limit, how salary tax is deducted, filer vs non-filer, filing on IRIS, and links to our detailed guides.",
+  alternates: {
+    canonical: "https://fbrtaxcalculators.com/blog/pakistan-income-tax-guide",
+  },
 };
 
 const guides = [
@@ -106,7 +109,7 @@ export default function Page() {
       <h2 className="text-2xl font-semibold mt-8 mb-4">Filing Your Return</h2>
       <p className="mb-4 text-gray-700">
         Returns are filed online on the FBR IRIS portal. For Tax Year 2026 the
-        deadline was extended twice, to 31 October 2026, so check the current FBR
+        deadline was extended to 31 October 2026, so check the current FBR
         notice. A return for Tax Year 2026 covers income from July 2025 to June
         2026, so it uses the 2025-26 slabs. Follow our{" "}
         <Link href="/blog/how-to-file-tax-return-online" className="text-green-700 font-semibold hover:underline">
