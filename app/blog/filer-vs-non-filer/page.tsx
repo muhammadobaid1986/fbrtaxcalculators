@@ -1,22 +1,25 @@
 export const metadata = {
   title: "Filer vs Non-Filer in Pakistan 2026-27: Tax Rates Compared",
   description:
-    "Filer vs non-filer in Pakistan for 2026-27: property, bank profit, prize bond and cash withdrawal tax rates side by side, with a Rs 10 million property example and how to become a filer.",
+    "Filer vs non-filer in Pakistan for 2026-27: property, bank profit, prize bond, vehicle and cash withdrawal tax rates side by side, with a Rs 10 million property example and how to become a filer.",
+  alternates: {
+    canonical: "https://fbrtaxcalculators.com/blog/filer-vs-non-filer",
+  },
 };
 
 const rates = [
   ["Profit on bank deposits", "20%", "40%", "/tax-on-bank-profit"],
   ["Prize bond winnings (Section 156)", "15%", "30%", "/tax-on-prize-bonds-pakistan"],
   ["Property purchase, buyer (Section 236K)", "1.25%", "10.5% to 18.5% (by value)", "/property-advance-tax-calculator-pakistan"],
-  ["Property sale, seller (Section 236C)", "2.75%", "About 11.5%", "/property-advance-tax-calculator-pakistan"],
+  ["Property sale, seller (Section 236C)", "2.75%", "11.5%", "/property-advance-tax-calculator-pakistan"],
   ["Cash withdrawal above Rs 50,000 a day (Section 231AB)", "0%", "0.8%", "/tax-on-remittances-pakistan"],
   ["Freelancer export income (Section 154A)", "0.25% if PSEB-registered, otherwise 1%", "0.25% if PSEB-registered, otherwise 1%", "/tax-on-freelancers-pakistan"],
-  ["Vehicle registration (Section 231B)", "Lower rate", "Higher rate", "/tax-on-car-registration"],
+  ["Vehicle registration or purchase (Section 231B), by engine size", "0.5% (up to 850cc) to 12% (above 3,000cc) of vehicle value", "1.5% to 36% of vehicle value (three times the filer rate)", "/tax-on-car-registration"],
 ];
 
 const property = [
   ["Buyer, Section 236K", "Rs 125,000", "Rs 1,050,000", "Rs 925,000"],
-  ["Seller, Section 236C", "Rs 275,000", "about Rs 1,150,000", "about Rs 875,000"],
+  ["Seller, Section 236C", "Rs 275,000", "Rs 1,150,000", "Rs 875,000"],
 ];
 
 const faqs = [
@@ -92,8 +95,9 @@ export default function Page() {
       <p className="mb-4 text-gray-700 text-sm">
         Rates are as reported for the Finance Act 2026 and can change in any
         budget, so compare them with the current FBR rate card before you act.
-        Vehicle registration tax also depends on engine size, so it is shown
-        without a single figure; see the guide for details.
+        Vehicle registration tax is a percentage of the vehicle value and rises
+        with engine size, so the table shows the lowest and highest rates; see the
+        guide for the full table.
       </p>
 
       <h2 className="text-2xl font-semibold mt-8 mb-4">
@@ -131,9 +135,10 @@ export default function Page() {
       </div>
 
       <p className="mb-4 text-gray-700 text-sm">
-        Calculated on the transaction value of Rs 10 million. The non-filer buyer rate is 10.5% up to Rs 50 million, 
-        then 14.5% and 18.5% in higher bands. Sources differ on the non-filer seller rate (about 11% to 11.5%, and 
-        some describe it as tiered), so that figure is approximate.
+        Calculated on the transaction value of Rs 10 million. The non-filer buyer
+        rate is 10.5% up to Rs 50 million, then 14.5% (Rs 50 to 100 million) and
+        18.5% above Rs 100 million. The non-filer seller rate is 11.5% under the
+        FBR withholding rate card.
       </p>
 
       <h2 className="text-2xl font-semibold mt-8 mb-4">
@@ -166,8 +171,8 @@ export default function Page() {
           .
         </li>
         <li>
-          <strong>Vehicles:</strong> registration and transfer cost more for
-          non-filers.{" "}
+          <strong>Vehicles:</strong> registration and transfer cost three times as
+          much for non-filers.{" "}
           <a href="/tax-on-car-registration" className="text-green-600 font-semibold">
             See the car registration guide
           </a>
