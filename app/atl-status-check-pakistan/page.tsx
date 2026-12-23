@@ -2,6 +2,9 @@ export const metadata = {
   title: "How to Check ATL Status in Pakistan: SMS 9966, IRIS and Download Methods",
   description:
     "How to check whether you are on the FBR Active Taxpayer List (ATL): SMS to 9966 with your CNIC, the IRIS online check and the downloadable list, what Active and Inactive mean, and what to do if you are not listed.",
+  alternates: {
+    canonical: "https://fbrtaxcalculators.com/atl-status-check-pakistan",
+  },
 };
 
 const methods = [
